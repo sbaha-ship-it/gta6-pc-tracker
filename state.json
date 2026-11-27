@@ -1,7 +1,7 @@
 {
   "GTA6-Race": {
     "overall": "Playable: yes, by one project's own report, unverified. Vice-Tay, a fork of VIctory tuned on an RTX 4090, is furthest, at stage 7 of 7.",
-    "overall_sub": "51 open-source projects and four private builds are trying to run the game’s Xbox build on a PC. This page reads their public repositories every 30 minutes and says how far each has got. Checked 22:09 UTC on 27 Nov . Show local time",
+    "overall_sub": "51 open-source projects and four private builds are trying to run the game’s Xbox build on a PC. This page reads their public repositories every 30 minutes and says how far each has got. Checked 22:47 UTC on 27 Nov . Show local time",
     "builds": [
       {
         "rank": 1,
@@ -510,274 +510,250 @@
     ]
   },
   "PortWatch": {
-    "overall": "92.6%",
+    "overall": "91.3%",
     "builds": [
       {
         "rank": 1,
         "name": "Belobug",
         "tier": "tracked",
-        "pct": 92.6
+        "pct": 91.3
       },
       {
         "rank": 2,
         "name": "VIctory-NVIDIA",
         "tier": "tracked",
-        "pct": 91.3
+        "pct": 90.0
       },
       {
         "rank": 3,
         "name": "CGBJ",
         "tier": "tracked",
-        "pct": 90.9
+        "pct": 89.4
       },
       {
         "rank": 4,
         "name": "NotNozy",
         "tier": "tracked",
-        "pct": 88.1
+        "pct": 86.9
       },
       {
         "rank": 5,
         "name": "darkworldhm",
         "tier": "tracked",
-        "pct": 85.6
+        "pct": 84.6
       },
       {
         "rank": 6,
         "name": "AvatarManz",
         "tier": "tracked",
-        "pct": 84.8
+        "pct": 82.1
       },
       {
         "rank": 7,
         "name": "Doomsday",
         "tier": "tracked",
-        "pct": 82.6
+        "pct": 81.9
       },
       {
         "rank": 8,
         "name": "DexNom",
         "tier": "tracked",
-        "pct": 79.4
+        "pct": 77.9
       },
       {
         "rank": 9,
-        "name": "Kelvaroq",
+        "name": "suri",
         "tier": "tracked",
-        "pct": 73.7
+        "pct": 73.6
       },
       {
         "rank": 10,
-        "name": "suri",
+        "name": "Kelvaroq",
         "tier": "tracked",
-        "pct": 73.3
+        "pct": 68.8
       },
       {
         "rank": 11,
-        "name": "ZETTROX",
+        "name": "hyphennn",
         "tier": "tracked",
-        "pct": 69.6
+        "pct": 60.8
       },
       {
         "rank": 12,
         "name": "Uilian",
         "tier": "tracked",
-        "pct": 64.8
+        "pct": 59.7
       },
       {
         "rank": 13,
-        "name": "hyphennn",
+        "name": "VIctory",
         "tier": "tracked",
-        "pct": 64.4
+        "pct": 50.3
       },
       {
         "rank": 14,
-        "name": "omonkey",
+        "name": "XCL",
         "tier": "tracked",
-        "pct": 63.0
+        "pct": 35.0
       },
       {
         "rank": 15,
-        "name": "VIctory",
-        "tier": "tracked",
-        "pct": 55.9
+        "name": "keylime",
+        "tier": "watchlist",
+        "pct": 30.0
       },
       {
         "rank": 16,
-        "name": "XCL",
-        "tier": "tracked",
-        "pct": 38.9
+        "name": "Five Star Recomp",
+        "tier": "watchlist",
+        "pct": 30.0
       },
       {
         "rank": 17,
-        "name": "keylime",
+        "name": "Xbox2Windows",
         "tier": "watchlist",
-        "pct": 33.3
+        "pct": 25.0
       },
       {
         "rank": 18,
-        "name": "Five Star Recomp",
+        "name": "Port of the Americas",
         "tier": "watchlist",
-        "pct": 33.3
+        "pct": 25.0
       },
       {
         "rank": 19,
-        "name": "Xbox2Windows",
+        "name": "TuxBox",
         "tier": "watchlist",
-        "pct": 27.8
+        "pct": 20.0
       },
       {
         "rank": 20,
-        "name": "Port of the Americas",
+        "name": "PercyScarlett",
         "tier": "watchlist",
-        "pct": 27.8
+        "pct": 10.0
       },
       {
         "rank": 21,
-        "name": "TuxBox",
+        "name": "GTA6-COMPAT-LAYER (ScarlettCompat)",
         "tier": "watchlist",
-        "pct": 22.2
+        "pct": 10.0
       },
       {
         "rank": 22,
-        "name": "Leonida",
-        "tier": "tracked",
-        "pct": 11.1
+        "name": "GTA6-BootTest",
+        "tier": "watchlist",
+        "pct": 10.0
       },
       {
         "rank": 23,
-        "name": "PercyScarlett",
+        "name": "Palmetto",
         "tier": "watchlist",
-        "pct": 11.1
+        "pct": 10.0
       },
       {
         "rank": 24,
-        "name": "GTA6-COMPAT-LAYER (ScarlettCompat)",
-        "tier": "watchlist",
-        "pct": 11.1
-      },
-      {
-        "rank": 25,
-        "name": "GTA6-BootTest",
-        "tier": "watchlist",
-        "pct": 11.1
-      },
-      {
-        "rank": 26,
-        "name": "Palmetto",
-        "tier": "watchlist",
-        "pct": 11.1
-      },
-      {
-        "rank": 27,
         "name": "xbox-emulator",
         "tier": "watchlist",
         "pct": 0.0
       },
       {
-        "rank": 28,
+        "rank": 25,
         "name": "ScarlettX",
         "tier": "watchlist",
         "pct": 0.0
       },
       {
-        "rank": 29,
-        "name": "americas-recomp",
-        "tier": "tracked",
-        "pct": 0.0
-      },
-      {
-        "rank": 30,
+        "rank": 26,
         "name": "OpenScarlett",
         "tier": "watchlist",
         "pct": 0.0
       },
       {
-        "rank": 31,
+        "rank": 27,
         "name": "scarlett-layer",
         "tier": "watchlist",
         "pct": 0.0
       },
       {
-        "rank": 32,
+        "rank": 28,
         "name": "AnyXboxX",
         "tier": "watchlist",
         "pct": 0.0
       },
       {
-        "rank": 33,
+        "rank": 29,
         "name": "XValkyrie",
         "tier": "watchlist",
         "pct": 0.0
       },
       {
-        "rank": 34,
+        "rank": 30,
         "name": "GTAVI-Recomp",
         "tier": "watchlist",
         "pct": 0.0
       },
       {
-        "rank": 35,
+        "rank": 31,
         "name": "AnyXboxSeries",
         "tier": "watchlist",
         "pct": 0.0
       },
       {
-        "rank": 36,
+        "rank": 32,
         "name": "SCARAB",
         "tier": "watchlist",
         "pct": 0.0
       },
       {
-        "rank": 37,
+        "rank": 33,
         "name": "AnyBox",
         "tier": "watchlist",
         "pct": 0.0
       },
       {
-        "rank": 38,
+        "rank": 34,
         "name": "GrandTheftXbox",
         "tier": "watchlist",
         "pct": 0.0
       },
       {
-        "rank": 39,
+        "rank": 35,
         "name": "Scarlett Windows Compat",
         "tier": "watchlist",
         "pct": 0.0
       },
       {
-        "rank": 40,
+        "rank": 36,
         "name": "DedSec",
         "tier": "watchlist",
         "pct": 0.0
       },
       {
-        "rank": 41,
+        "rank": 37,
         "name": "Xbgtasix",
         "tier": "watchlist",
         "pct": 0.0
       },
       {
-        "rank": 42,
+        "rank": 38,
         "name": "SeriesX Emulator",
         "tier": "watchlist",
         "pct": 0.0
       },
       {
-        "rank": 43,
+        "rank": 39,
         "name": "XlaunchVI",
         "tier": "watchlist",
         "pct": 0.0
       },
       {
-        "rank": 44,
+        "rank": 40,
         "name": "OpenScarlett (Community Edition)",
         "tier": "watchlist",
         "pct": 0.0
       },
       {
-        "rank": 45,
+        "rank": 41,
         "name": "G6Recomp",
         "tier": "watchlist",
         "pct": 0.0
