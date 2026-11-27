@@ -1,7 +1,793 @@
 {
   "GTA6-Race": {
-    "overall": "",
-    "overall_sub": "",
-    "builds": []
+    "overall": "Playable: yes, by one project's own report, unverified. Vice-Tay, a fork of VIctory tuned on an RTX 4090, is furthest, at stage 7 of 7.",
+    "overall_sub": "51 open-source projects and four private builds are trying to run the game’s Xbox build on a PC. This page reads their public repositories every 30 minutes and says how far each has got. Checked 22:09 UTC on 27 Nov . Show local time",
+    "builds": [
+      {
+        "rank": 1,
+        "name": "Vice-Tay",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 2,
+        "name": "VIctory-RDNA",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 3,
+        "name": "VI-BR-PORT",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 4,
+        "name": "vilocity",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 5,
+        "name": "CBL VIctory",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 6,
+        "name": "klbf-lab",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 7,
+        "name": "Kelvaroq",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 8,
+        "name": "AnyXboxX",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 9,
+        "name": "Victory-United",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 10,
+        "name": "VItoriaBr",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 11,
+        "name": "mavis-9070xt",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 12,
+        "name": "victory-fork",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 13,
+        "name": "ruff-lab",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 14,
+        "name": "DanziLoader-Cpp",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 15,
+        "name": "VIctory-NVIDIA",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 16,
+        "name": "VIctorious",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 17,
+        "name": "Flamingo",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 18,
+        "name": "victory-unified",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 19,
+        "name": "VIniVIdiVIci",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 20,
+        "name": "BRVIctory-ka1qux",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 21,
+        "name": "M1LK",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 22,
+        "name": "victory-perf",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 23,
+        "name": "ScarlettPort",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 24,
+        "name": "victory-amd",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 25,
+        "name": "VIctory-macOS-halfwave50",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 26,
+        "name": "DexNom RayTime",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 27,
+        "name": "VIctory",
+        "stage": 6,
+        "pct": 85.7,
+        "stage_label": "Stage 6 of 7: In-game"
+      },
+      {
+        "rank": 28,
+        "name": "PercyScarlett",
+        "stage": 5,
+        "pct": 71.4,
+        "stage_label": "Stage 5 of 7: Recognisable picture"
+      },
+      {
+        "rank": 29,
+        "name": "Scarlight",
+        "stage": 5,
+        "pct": 71.4,
+        "stage_label": "Stage 5 of 7: Recognisable picture"
+      },
+      {
+        "rank": 30,
+        "name": "XCL",
+        "stage": 5,
+        "pct": 71.4,
+        "stage_label": "Stage 5 of 7: Recognisable picture"
+      },
+      {
+        "rank": 31,
+        "name": "VIctory-macOS",
+        "stage": 5,
+        "pct": 71.4,
+        "stage_label": "Stage 5 of 7: Recognisable picture"
+      },
+      {
+        "rank": 32,
+        "name": "five-star-recomp",
+        "stage": 5,
+        "pct": 71.4,
+        "stage_label": "Stage 5 of 7: Recognisable picture"
+      },
+      {
+        "rank": 33,
+        "name": "Leonida Continued",
+        "stage": 5,
+        "pct": 71.4,
+        "stage_label": "Stage 5 of 7: Recognisable picture"
+      },
+      {
+        "rank": 34,
+        "name": "OpenScarlett (Community Edition)",
+        "stage": 5,
+        "pct": 71.4,
+        "stage_label": "Stage 5 of 7: Recognisable picture"
+      },
+      {
+        "rank": 35,
+        "name": "Xbox2Windows",
+        "stage": 5,
+        "pct": 71.4,
+        "stage_label": "Stage 5 of 7: Recognisable picture"
+      },
+      {
+        "rank": 36,
+        "name": "OpenScarlett",
+        "stage": 5,
+        "pct": 71.4,
+        "stage_label": "Stage 5 of 7: Recognisable picture"
+      },
+      {
+        "rank": 37,
+        "name": "TuxBox",
+        "stage": 5,
+        "pct": 71.4,
+        "stage_label": "Stage 5 of 7: Recognisable picture"
+      },
+      {
+        "rank": 38,
+        "name": "GTA6-BootTest",
+        "stage": 5,
+        "pct": 71.4,
+        "stage_label": "Stage 5 of 7: Recognisable picture"
+      },
+      {
+        "rank": 39,
+        "name": "g6shim",
+        "stage": 5,
+        "pct": 71.4,
+        "stage_label": "Stage 5 of 7: Recognisable picture"
+      },
+      {
+        "rank": 40,
+        "name": "Holy-Interoperability",
+        "stage": 5,
+        "pct": 71.4,
+        "stage_label": "Stage 5 of 7: Recognisable picture"
+      },
+      {
+        "rank": 41,
+        "name": "palmetto",
+        "stage": 4,
+        "pct": 57.1,
+        "stage_label": "Stage 4 of 7: First frames"
+      },
+      {
+        "rank": 42,
+        "name": "xbox-emulator",
+        "stage": 3,
+        "pct": 42.9,
+        "stage_label": "Stage 3 of 7: Graphics device"
+      },
+      {
+        "rank": 43,
+        "name": "project-flamingo",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 44,
+        "name": "G6Recomp",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 45,
+        "name": "XValkyrie",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 46,
+        "name": "AnyPS5",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 47,
+        "name": "XSXEmu",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 48,
+        "name": "Xenstride",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 49,
+        "name": "gta-vi-astral",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 50,
+        "name": "victory-world-runtime",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 51,
+        "name": "VIctory-forkAMD",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 52,
+        "name": "HybridGt",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 53,
+        "name": "Sixth Star",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 54,
+        "name": "ScarlettCompat",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 55,
+        "name": "victory-nvidia-8gb",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 56,
+        "name": "CCS03",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 57,
+        "name": "XTP",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 58,
+        "name": "ShakiraRED(dt)",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 59,
+        "name": "Native VIctory for macOS",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 60,
+        "name": "VIctory-reloaded",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 61,
+        "name": "Kitty6",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 62,
+        "name": "ApexVI",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 63,
+        "name": "VIcky",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 64,
+        "name": "VIctory Polaris build",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 65,
+        "name": "playablegames-peppa",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 66,
+        "name": "Victory Grimkaaah",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 67,
+        "name": "Tequesta",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 68,
+        "name": "victory-rtx3060",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 69,
+        "name": "VIctory-AMD-4K",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 70,
+        "name": "El1xr",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 71,
+        "name": "ScarlettX",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      },
+      {
+        "rank": 72,
+        "name": "scarlett-layer",
+        "stage": 7,
+        "pct": 100.0,
+        "stage_label": "Stage 7 of 7: Playable"
+      }
+    ]
+  },
+  "PortWatch": {
+    "overall": "92.6%",
+    "builds": [
+      {
+        "rank": 1,
+        "name": "Belobug",
+        "tier": "tracked",
+        "pct": 92.6
+      },
+      {
+        "rank": 2,
+        "name": "VIctory-NVIDIA",
+        "tier": "tracked",
+        "pct": 91.3
+      },
+      {
+        "rank": 3,
+        "name": "CGBJ",
+        "tier": "tracked",
+        "pct": 90.9
+      },
+      {
+        "rank": 4,
+        "name": "NotNozy",
+        "tier": "tracked",
+        "pct": 88.1
+      },
+      {
+        "rank": 5,
+        "name": "darkworldhm",
+        "tier": "tracked",
+        "pct": 85.6
+      },
+      {
+        "rank": 6,
+        "name": "AvatarManz",
+        "tier": "tracked",
+        "pct": 84.8
+      },
+      {
+        "rank": 7,
+        "name": "Doomsday",
+        "tier": "tracked",
+        "pct": 82.6
+      },
+      {
+        "rank": 8,
+        "name": "DexNom",
+        "tier": "tracked",
+        "pct": 79.4
+      },
+      {
+        "rank": 9,
+        "name": "Kelvaroq",
+        "tier": "tracked",
+        "pct": 73.7
+      },
+      {
+        "rank": 10,
+        "name": "suri",
+        "tier": "tracked",
+        "pct": 73.3
+      },
+      {
+        "rank": 11,
+        "name": "ZETTROX",
+        "tier": "tracked",
+        "pct": 69.6
+      },
+      {
+        "rank": 12,
+        "name": "Uilian",
+        "tier": "tracked",
+        "pct": 64.8
+      },
+      {
+        "rank": 13,
+        "name": "hyphennn",
+        "tier": "tracked",
+        "pct": 64.4
+      },
+      {
+        "rank": 14,
+        "name": "omonkey",
+        "tier": "tracked",
+        "pct": 63.0
+      },
+      {
+        "rank": 15,
+        "name": "VIctory",
+        "tier": "tracked",
+        "pct": 55.9
+      },
+      {
+        "rank": 16,
+        "name": "XCL",
+        "tier": "tracked",
+        "pct": 38.9
+      },
+      {
+        "rank": 17,
+        "name": "keylime",
+        "tier": "watchlist",
+        "pct": 33.3
+      },
+      {
+        "rank": 18,
+        "name": "Five Star Recomp",
+        "tier": "watchlist",
+        "pct": 33.3
+      },
+      {
+        "rank": 19,
+        "name": "Xbox2Windows",
+        "tier": "watchlist",
+        "pct": 27.8
+      },
+      {
+        "rank": 20,
+        "name": "Port of the Americas",
+        "tier": "watchlist",
+        "pct": 27.8
+      },
+      {
+        "rank": 21,
+        "name": "TuxBox",
+        "tier": "watchlist",
+        "pct": 22.2
+      },
+      {
+        "rank": 22,
+        "name": "Leonida",
+        "tier": "tracked",
+        "pct": 11.1
+      },
+      {
+        "rank": 23,
+        "name": "PercyScarlett",
+        "tier": "watchlist",
+        "pct": 11.1
+      },
+      {
+        "rank": 24,
+        "name": "GTA6-COMPAT-LAYER (ScarlettCompat)",
+        "tier": "watchlist",
+        "pct": 11.1
+      },
+      {
+        "rank": 25,
+        "name": "GTA6-BootTest",
+        "tier": "watchlist",
+        "pct": 11.1
+      },
+      {
+        "rank": 26,
+        "name": "Palmetto",
+        "tier": "watchlist",
+        "pct": 11.1
+      },
+      {
+        "rank": 27,
+        "name": "xbox-emulator",
+        "tier": "watchlist",
+        "pct": 0.0
+      },
+      {
+        "rank": 28,
+        "name": "ScarlettX",
+        "tier": "watchlist",
+        "pct": 0.0
+      },
+      {
+        "rank": 29,
+        "name": "americas-recomp",
+        "tier": "tracked",
+        "pct": 0.0
+      },
+      {
+        "rank": 30,
+        "name": "OpenScarlett",
+        "tier": "watchlist",
+        "pct": 0.0
+      },
+      {
+        "rank": 31,
+        "name": "scarlett-layer",
+        "tier": "watchlist",
+        "pct": 0.0
+      },
+      {
+        "rank": 32,
+        "name": "AnyXboxX",
+        "tier": "watchlist",
+        "pct": 0.0
+      },
+      {
+        "rank": 33,
+        "name": "XValkyrie",
+        "tier": "watchlist",
+        "pct": 0.0
+      },
+      {
+        "rank": 34,
+        "name": "GTAVI-Recomp",
+        "tier": "watchlist",
+        "pct": 0.0
+      },
+      {
+        "rank": 35,
+        "name": "AnyXboxSeries",
+        "tier": "watchlist",
+        "pct": 0.0
+      },
+      {
+        "rank": 36,
+        "name": "SCARAB",
+        "tier": "watchlist",
+        "pct": 0.0
+      },
+      {
+        "rank": 37,
+        "name": "AnyBox",
+        "tier": "watchlist",
+        "pct": 0.0
+      },
+      {
+        "rank": 38,
+        "name": "GrandTheftXbox",
+        "tier": "watchlist",
+        "pct": 0.0
+      },
+      {
+        "rank": 39,
+        "name": "Scarlett Windows Compat",
+        "tier": "watchlist",
+        "pct": 0.0
+      },
+      {
+        "rank": 40,
+        "name": "DedSec",
+        "tier": "watchlist",
+        "pct": 0.0
+      },
+      {
+        "rank": 41,
+        "name": "Xbgtasix",
+        "tier": "watchlist",
+        "pct": 0.0
+      },
+      {
+        "rank": 42,
+        "name": "SeriesX Emulator",
+        "tier": "watchlist",
+        "pct": 0.0
+      },
+      {
+        "rank": 43,
+        "name": "XlaunchVI",
+        "tier": "watchlist",
+        "pct": 0.0
+      },
+      {
+        "rank": 44,
+        "name": "OpenScarlett (Community Edition)",
+        "tier": "watchlist",
+        "pct": 0.0
+      },
+      {
+        "rank": 45,
+        "name": "G6Recomp",
+        "tier": "watchlist",
+        "pct": 0.0
+      }
+    ],
+    "pinned": {
+      "show": true,
+      "name": "4lwayz",
+      "text": "**Why the top score is stuck at 91.3%: it's rendering now, not FPS.**\n\nFPS is the easy part. Turn off ray tracing, render at a low resolution and upscale, and you can hit 60. On our scale anything past 30 fps doesn't count, and a blurry low-res picture costs rendering points.\n\nWhat's missing is a picture that looks like the console: full lighting, ray tracing, sharp textures. Like DexNom said, the way forward is fixing rendering.",
+      "updated": "2026-11-27T14:13:39Z"
+    }
   }
 }
