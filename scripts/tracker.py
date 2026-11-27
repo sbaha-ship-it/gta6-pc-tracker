@@ -12,10 +12,9 @@ import requests
 from bs4 import BeautifulSoup
 from firebase_admin import credentials, messaging
 
-# === PODMIEŃ NA DOKŁADNE ADRESY Z PRZEGLĄDARKI ===
 GTA6_RACE_URL = "https://vuyp.github.io/gta6-pc-race/"
-PORTWATCH_TRACKER_URL = "https://TWOJ-ADRES-PORTWATCH/tracker.json"
-PORTWATCH_PINNED_URL = "https://TWOJ-ADRES-PORTWATCH/pinned_2.json"
+PORTWATCH_TRACKER_URL = "https://portwatch-vi.xyz/data/tracker.json"
+PORTWATCH_PINNED_URL = "https://portwatch-vi.xyz/data/pinned.json"
 
 FCM_TOPIC = "gta6_updates"
 STATE_FILE = Path("state.json")
@@ -47,13 +46,29 @@ def save_state(state: dict[str, Any]) -> None:
     )
 
 
-def parse_pct(value: Any) -> float | None:
-    if value is None:
-        return None
-    if isinstance(value, (int, float)):
+def to_float(value: Any) -> float:
+    try:
         return float(value)
-    match = re.search(r"(\d+(?:\.\d+)?)", str(value))
-    return float(match.group(1)) if match else None
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def compute_portwatch_score(gta_obj: dict[str, Any] | None) -> float | None:
+    if not isinstance(gta_obj, dict) or not gta_obj:
+        return None
+    fps_norm = min(to_float(gta_obj.get("fps")), 30.0) / 30.0
+    metrics = [
+        to_float(gta_obj.get("loads")),
+        to_float(gta_obj.get("boots")),
+        to_float(gta_obj.get("menu")),
+        to_float(gta_obj.get("world")),
+        to_float(gta_obj.get("playable")),
+        to_float(gta_obj.get("story")),
+        to_float(gta_obj.get("render")),
+        fps_norm,
+        to_float(gta_obj.get("stability")),
+    ]
+    return round((sum(metrics) / len(metrics)) * 100.0, 1)
 
 
 def fetch_gta6_race() -> dict[str, Any]:
@@ -61,28 +76,45 @@ def fetch_gta6_race() -> dict[str, Any]:
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
 
-    overall_el = soup.select_one("#stat-overall")
-    overall_sub_el = soup.select_one("#stat-overall-sub")
-    overall = overall_el.get_text(strip=True) if overall_el else ""
-    overall_sub = overall_sub_el.get_text(strip=True) if overall_sub_el else ""
+    fact_el = soup.select_one(".hero__fact")
+    how_el = soup.select_one(".hero__how")
+    overall = " ".join(fact_el.get_text(" ", strip=True).split()) if fact_el else ""
+    overall_sub = " ".join(how_el.get_text(" ", strip=True).split()) if how_el else ""
 
     builds: list[dict[str, Any]] = []
-    for idx, row in enumerate(soup.select("#efforts-tbody tr.effort-row"), start=1):
-        rank_el = row.select_one(".rank-num")
-        title_el = row.select_one(".effort-title")
-        pct_el = row.select_one(".overall-pct")
+    seen_names: set[str] = set()
 
-        rank_text = rank_el.get_text(strip=True) if rank_el else str(idx)
-        rank_num = int(re.sub(r"\D", "", rank_text) or idx)
-        name = title_el.get_text(strip=True) if title_el else f"Build #{idx}"
-        pct_raw = pct_el.get_text(strip=True) if pct_el else ""
-        pct = parse_pct(pct_raw)
+    for link in soup.select("a.name"):
+        name = " ".join(link.get_text(" ", strip=True).split())
+        if not name or name in seen_names:
+            continue
 
+        # Szukamy paska postępu (.meter) w obrębie karty projektu
+        meter = None
+        parent = link.parent
+        while parent is not None and parent.name not in ("body", "section"):
+            meter = parent.select_one(".meter")
+            if meter is not None:
+                break
+            parent = parent.parent
+
+        aria = meter.get("aria-label", "") if meter else ""
+        stage_match = re.search(r"Stage\s+(\d+)\s+of\s+(\d+)", aria, flags=re.IGNORECASE)
+        if stage_match:
+            stage = int(stage_match.group(1))
+            max_stage = int(stage_match.group(2)) or 7
+            pct = round((stage / max_stage) * 100.0, 1)
+        else:
+            stage = 0
+            pct = None
+
+        seen_names.add(name)
         builds.append({
-            "rank": rank_num,
+            "rank": len(builds) + 1,
             "name": name,
+            "stage": stage,
             "pct": pct,
-            "pct_raw": pct_raw,
+            "stage_label": aria,
         })
 
     return {
@@ -106,34 +138,44 @@ def fetch_portwatch() -> dict[str, Any]:
         pass
 
     efforts_raw = tracker_data.get("efforts") or []
-    builds: list[dict[str, Any]] = []
-    for idx, item in enumerate(efforts_raw, start=1):
-        name = str(item.get("name") or item.get("id") or f"Effort #{idx}")
-        pct = parse_pct(item.get("overall") or item.get("score") or item.get("progress"))
-        builds.append({
-            "rank": idx,
+    scored_items: list[dict[str, Any]] = []
+
+    for item in efforts_raw:
+        name = str(item.get("name") or item.get("id") or "Unknown")
+        tier = str(item.get("tier") or "")
+        pct = compute_portwatch_score(item.get("gta"))
+        scored_items.append({
             "name": name,
+            "tier": tier,
             "pct": pct,
-            "stage": item.get("stage"),
         })
 
-    overall = str(tracker_data.get("overall") or "")
-    if not overall and builds and builds[0]["pct"] is not None:
-        overall = f"{builds[0]['pct']}%"
+    # Sortujemy po wyniku malejąco, zachowując kolejność wejściową przy remisach
+    scored_items.sort(key=lambda x: (x["pct"] is not None, x["pct"] or -1.0), reverse=True)
 
-    pinned_text = str(pinned_data.get("text") or "").strip()
-    pinned_author = str(pinned_data.get("name") or "").strip()
-    pinned_updated = str(pinned_data.get("updated") or "").strip()
-    pinned_show = bool(pinned_data.get("show", False))
+    builds: list[dict[str, Any]] = []
+    for idx, item in enumerate(scored_items, start=1):
+        builds.append({
+            "rank": idx,
+            "name": item["name"],
+            "tier": item["tier"],
+            "pct": item["pct"],
+        })
+
+    # Najwyższy wynik spośród aktywnie śledzonych projektów (lub wszystkich, jeśli brak tracked)
+    tracked_scores = [b["pct"] for b in builds if b["pct"] is not None and b["tier"] == "tracked"]
+    all_scores = [b["pct"] for b in builds if b["pct"] is not None]
+    top_score = tracked_scores[0] if tracked_scores else (all_scores[0] if all_scores else None)
+    overall = f"{top_score}%" if top_score is not None else ""
 
     return {
         "overall": overall,
         "builds": builds,
         "pinned": {
-            "show": pinned_show,
-            "name": pinned_author,
-            "text": pinned_text,
-            "updated": pinned_updated,
+            "show": bool(pinned_data.get("show", False)),
+            "name": str(pinned_data.get("name") or "").strip(),
+            "text": str(pinned_data.get("text") or "").strip(),
+            "updated": str(pinned_data.get("updated") or "").strip(),
         },
     }
 
@@ -193,12 +235,11 @@ def diff_and_notify(
     old_overall = str(old_data.get("overall") or "")
     new_overall = str(new_data.get("overall") or "")
     if new_overall and new_overall != old_overall:
-        sub = f" ({new_data['overall_sub']})" if new_data.get("overall_sub") else ""
         send_fcm(
             source_label,
             "overall",
             "Zmiana wyniku Overall",
-            f"{old_overall or 'brak'} -> {new_overall}{sub}",
+            f"{old_overall or 'brak'} -> {new_overall}",
         )
 
     # 3. Ranking oraz buildy powyżej 80%
@@ -209,7 +250,6 @@ def diff_and_notify(
         new_pct = b.get("pct")
         prev = old_builds.get(name)
 
-        # Nowy build > 80% lub aktualizacja wyniku powyżej 80%
         if new_pct is not None and new_pct > 80.0:
             if prev is None:
                 send_fcm(
@@ -226,7 +266,6 @@ def diff_and_notify(
                     f"{prev.get('pct')}% -> {new_pct}% (pozycja #{new_rank})",
                 )
 
-        # Zmiana pozycji w rankingu
         if prev is not None and prev.get("rank") != new_rank:
             pct_info = f" ({new_pct}%)" if new_pct is not None else ""
             send_fcm(
@@ -240,7 +279,8 @@ def diff_and_notify(
 def main() -> None:
     init_firebase()
     old_state = load_state()
-    is_initial = not bool(old_state)
+    # Traktujemy stan jako inicjalny, jeśli plik jest pusty lub brakuje w nim sekcji PortWatch
+    is_initial = not bool(old_state) or "PortWatch" not in old_state
 
     new_state: dict[str, Any] = {}
 
