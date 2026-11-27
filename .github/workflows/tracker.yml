@@ -1,6 +1,9 @@
 name: GTA6 Tracker FCM Notifier
 
 on:
+  push:
+    paths:
+      - "scripts/tracker.py"
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
