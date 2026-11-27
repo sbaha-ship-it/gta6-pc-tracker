@@ -242,7 +242,7 @@ def diff_and_notify(
             f"{old_overall or 'brak'} -> {new_overall}",
         )
 
-    # 3. Ranking oraz buildy powyżej 80%
+    # 3. Buildy powyżej 80% oraz zmiany w Top 10 rankingu
     old_builds = {b["name"]: b for b in old_data.get("builds", [])}
     for b in new_data.get("builds", []):
         name = b["name"]
@@ -266,14 +266,19 @@ def diff_and_notify(
                     f"{prev.get('pct')}% -> {new_pct}% (pozycja #{new_rank})",
                 )
 
-        if prev is not None and prev.get("rank") != new_rank:
-            pct_info = f" ({new_pct}%)" if new_pct is not None else ""
-            send_fcm(
-                source_label,
-                "ranking",
-                f"Zmiana w rankingu: {name}",
-                f"#{prev.get('rank')} -> #{new_rank}{pct_info}",
+        if prev is not None:
+            old_rank = prev.get("rank")
+            in_top_10 = (new_rank is not None and new_rank <= 10) or (
+                old_rank is not None and old_rank <= 10
             )
+            if in_top_10 and old_rank != new_rank:
+                pct_info = f" ({new_pct}%)" if new_pct is not None else ""
+                send_fcm(
+                    source_label,
+                    "ranking",
+                    f"Zmiana w Top 10: {name}",
+                    f"#{old_rank} -> #{new_rank}{pct_info}",
+                )
 
 
 def main() -> None:
