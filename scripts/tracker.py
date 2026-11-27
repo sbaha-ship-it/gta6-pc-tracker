@@ -242,8 +242,10 @@ def diff_and_notify(
             f"{old_overall or 'brak'} -> {new_overall}",
         )
 
-    # 3. Buildy powyżej 80% oraz zmiany w Top 10 rankingu
+    # 3. Buildy powyżej 80% oraz zbiorcze zmiany w Top 10 rankingu
     old_builds = {b["name"]: b for b in old_data.get("builds", [])}
+    top10_changes: list[str] = []
+
     for b in new_data.get("builds", []):
         name = b["name"]
         new_rank = b.get("rank")
@@ -266,19 +268,33 @@ def diff_and_notify(
                     f"{prev.get('pct')}% -> {new_pct}% (pozycja #{new_rank})",
                 )
 
-        if prev is not None:
-            old_rank = prev.get("rank")
+        # Tylko Top 10 i tylko projekty z wynikiem > 0%
+        if new_pct is not None and new_pct > 0.0:
+            old_rank = prev.get("rank") if prev is not None else None
             in_top_10 = (new_rank is not None and new_rank <= 10) or (
                 old_rank is not None and old_rank <= 10
             )
             if in_top_10 and old_rank != new_rank:
-                pct_info = f" ({new_pct}%)" if new_pct is not None else ""
-                send_fcm(
-                    source_label,
-                    "ranking",
-                    f"Zmiana w Top 10: {name}",
-                    f"#{old_rank} -> #{new_rank}{pct_info}",
-                )
+                if old_rank is None:
+                    top10_changes.append(f"{name} (nowy #{new_rank}, {new_pct}%)")
+                else:
+                    top10_changes.append(f"{name} (#{old_rank}→#{new_rank}, {new_pct}%)")
+
+    if top10_changes:
+        if len(top10_changes) == 1:
+            send_fcm(
+                source_label,
+                "ranking",
+                "Zmiana w Top 10 rankingu",
+                top10_changes[0],
+            )
+        else:
+            send_fcm(
+                source_label,
+                "ranking",
+                f"Zmiany w Top 10 ({len(top10_changes)} proj.)",
+                ", ".join(top10_changes),
+            )
 
 
 def main() -> None:
