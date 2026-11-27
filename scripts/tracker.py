@@ -57,18 +57,18 @@ def compute_portwatch_score(gta_obj: dict[str, Any] | None) -> float | None:
     if not isinstance(gta_obj, dict) or not gta_obj:
         return None
     fps_norm = min(to_float(gta_obj.get("fps")), 30.0) / 30.0
-    metrics = [
-        to_float(gta_obj.get("loads")),
-        to_float(gta_obj.get("boots")),
-        to_float(gta_obj.get("menu")),
-        to_float(gta_obj.get("world")),
-        to_float(gta_obj.get("playable")),
-        to_float(gta_obj.get("story")),
-        to_float(gta_obj.get("render")),
-        fps_norm,
-        to_float(gta_obj.get("stability")),
-    ]
-    return round((sum(metrics) / len(metrics)) * 100.0, 1)
+    weighted_sum = (
+        0.10 * to_float(gta_obj.get("loads"))
+        + 0.10 * to_float(gta_obj.get("boots"))
+        + 0.10 * to_float(gta_obj.get("menu"))
+        + 0.10 * to_float(gta_obj.get("world"))
+        + 0.10 * to_float(gta_obj.get("playable"))
+        + 0.16 * to_float(gta_obj.get("story"))
+        + 0.14 * to_float(gta_obj.get("render"))
+        + 0.10 * fps_norm
+        + 0.10 * to_float(gta_obj.get("stability"))
+    )
+    return round(weighted_sum * 100.0, 1)
 
 
 def fetch_gta6_race() -> dict[str, Any]:
@@ -89,7 +89,6 @@ def fetch_gta6_race() -> dict[str, Any]:
         if not name or name in seen_names:
             continue
 
-        # Szukamy paska postępu (.meter) w obrębie karty projektu
         meter = None
         parent = link.parent
         while parent is not None and parent.name not in ("body", "section"):
@@ -141,6 +140,9 @@ def fetch_portwatch() -> dict[str, Any]:
     scored_items: list[dict[str, Any]] = []
 
     for item in efforts_raw:
+        nuked = item.get("nuked")
+        if isinstance(nuked, dict) and not nuked.get("keepScore", False):
+            continue
         name = str(item.get("name") or item.get("id") or "Unknown")
         tier = str(item.get("tier") or "")
         pct = compute_portwatch_score(item.get("gta"))
@@ -150,7 +152,6 @@ def fetch_portwatch() -> dict[str, Any]:
             "pct": pct,
         })
 
-    # Sortujemy po wyniku malejąco, zachowując kolejność wejściową przy remisach
     scored_items.sort(key=lambda x: (x["pct"] is not None, x["pct"] or -1.0), reverse=True)
 
     builds: list[dict[str, Any]] = []
@@ -162,7 +163,6 @@ def fetch_portwatch() -> dict[str, Any]:
             "pct": item["pct"],
         })
 
-    # Najwyższy wynik spośród aktywnie śledzonych projektów (lub wszystkich, jeśli brak tracked)
     tracked_scores = [b["pct"] for b in builds if b["pct"] is not None and b["tier"] == "tracked"]
     all_scores = [b["pct"] for b in builds if b["pct"] is not None]
     top_score = tracked_scores[0] if tracked_scores else (all_scores[0] if all_scores else None)
@@ -279,7 +279,6 @@ def diff_and_notify(
 def main() -> None:
     init_firebase()
     old_state = load_state()
-    # Traktujemy stan jako inicjalny, jeśli plik jest pusty lub brakuje w nim sekcji PortWatch
     is_initial = not bool(old_state) or "PortWatch" not in old_state
 
     new_state: dict[str, Any] = {}
