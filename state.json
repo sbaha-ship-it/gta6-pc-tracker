@@ -762,8 +762,8 @@
     "pinned": {
       "show": true,
       "name": "4lwayz",
-      "text": "**Why the top score is stuck at 91.3%: it's rendering now, not FPS.**\n\nFPS is the easy part. Turn off ray tracing, render at a low resolution and upscale, and you can hit 60. On our scale anything past 30 fps doesn't count, and a blurry low-res picture costs rendering points.\n\nWhat's missing is a picture that looks like the console: full lighting, ray tracing, sharp textures. Like DexNom said, the way forward is fixing rendering.",
-      "updated": "2026-11-27T14:13:39Z"
+      "text": "Announcement from the Whiplash team: Whiplash is not associated with any tokens or crypto \n\nNeither is portwatch so don't be dumb and don't put your money in a shitcoin lol",
+      "updated": "2026-11-28T16:30:33Z"
     }
   }
 }
