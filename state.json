@@ -762,8 +762,8 @@
     "pinned": {
       "show": true,
       "name": "4lwayz",
-      "text": "**The progress bar has changed, for good.** 📊\nUntil now I scored builds by hand, from READMEs and what teams told me. That's how it got to 91%, and a lot of you said that was too high. You were right.\nNow the bar is **your tests in the Lab**: same rules for every build (1440p upscaled to 4K, no frame gen), RT on and off scored apart.\nThe number is lower because it's real. This is the bar from now on, and it only moves when your tests do. 🧪",
-      "updated": "2026-11-30T17:45:01Z"
+      "text": "The progress updates continuously every hour based on new tests. The new leader [Eikkapine's AMD Victory Build] seems promising due to very low memory usage, check it out!",
+      "updated": "2026-11-30T20:04:03Z"
     }
   }
 }
