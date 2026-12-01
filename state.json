@@ -762,8 +762,8 @@
     "pinned": {
       "show": true,
       "name": "4lwayz",
-      "text": "Why are the top builds all struggling with memory? 🤔\n\nSome devs think it's the VIctory base code they all share.\n\nAnd some are saying it's time for a complete rewrite...",
-      "updated": "2026-11-30T23:02:36Z"
+      "text": "VIctory-xmem looking very promising, beating almost every known build but only on linux, we need more testers trying it out to find out for sure.\n\nAnother open source W?",
+      "updated": "2026-12-01T12:59:08Z"
     }
   }
 }
