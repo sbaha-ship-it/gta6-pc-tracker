@@ -924,8 +924,8 @@
     "pinned": {
       "show": true,
       "name": "4lwayz",
-      "text": "Ok so I've decided to remove RT off builds from the race so every build from now on is only scored on RT on, also a lot of people have been abusing our community testing system to push fake builds, I'm working on it",
-      "updated": "2026-12-16T00:37:35Z"
+      "text": "Build devs, claim your builds! Hit **Claim** on your build's card, sign in with Fluxer and put your PortWatch code in your repo. You get a verified tick, your own description and screenshots on the card, the **Build Developer** role on our Fluxer, and if your repo gets taken down you can give us the new link yourself.\n\nIt's free visibility!",
+      "updated": "2026-12-16T22:40:13Z"
     }
   }
 }
