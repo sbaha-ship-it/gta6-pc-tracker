@@ -923,9 +923,9 @@
     ],
     "pinned": {
       "show": true,
-      "name": "4lwayz",
-      "text": "The **multiplayer server browser** is live! Every server from FasterMP, VI:MP, AmericasM and LeonidaMP in one list, with live player counts. Find one that fits and hit **Join**.\n\nRun a server? Claim it and give it your own banner, it's free. And if something's broken, tell us in #multiplayer-talk on our Fluxer.",
-      "updated": "2026-12-28T17:01:39Z"
+      "name": "nullish",
+      "text": "happy new years (eve)! as you might've noticed, we've completely switched to [VIrage](https://github.com/VIrage-bench/VIrage) reports and now allow both series x/s! we're hoping this new change not only streamlines the testing process for users, but also significantly improves accuracy from the older manual system. virage and the integration here is still generally a WIP and some builds may not support it fully, so please don't hesitate to reach out to us over fluxer if anything is broken! besides that, go test some stuff guys !!!",
+      "updated": "2026-12-31T02:23:27Z"
     }
   }
 }
